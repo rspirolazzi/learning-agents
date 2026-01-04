@@ -1,0 +1,9 @@
+requests
+ipykernel
+python-dotenv
+openai
+pydantic
+dotenv
+ngrok
+fastapi
+uvicorn[standard]

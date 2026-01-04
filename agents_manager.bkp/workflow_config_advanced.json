@@ -1,0 +1,162 @@
+{
+  "name": "Advanced Data Processing Pipeline",
+  "description": "Pipeline avanzado con múltiples pasos de procesamiento y transformación",
+  "version": "1.1.0",
+  "created_by": "Agent Orchestrator System",
+  "workflow": [
+    {
+      "step": 1,
+      "agent": "DataExtractor",
+      "task": "extract_all_users",
+      "description": "Extrae todos los usuarios del sistema",
+      "params": {
+        "include_inactive": false,
+        "batch_size": 100
+      }
+    },
+    {
+      "step": 2,
+      "agent": "DataTransformer",
+      "task": "normalize_data",
+      "description": "Normaliza la estructura de datos de usuarios",
+      "params": {
+        "format": "standard",
+        "remove_nulls": true
+      }
+    },
+    {
+      "step": 3,
+      "agent": "DataTransformer",
+      "task": "aggregate_data",
+      "description": "Genera estadísticas agregadas de los datos",
+      "params": {
+        "include_demographics": true,
+        "calculate_metrics": true
+      }
+    },
+    {
+      "step": 4,
+      "agent": "DataTransformer",
+      "task": "format_report",
+      "description": "Genera reporte final con todos los datos procesados",
+      "params": {
+        "format_type": "comprehensive_report",
+        "include_charts": false,
+        "include_metadata": true
+      }
+    }
+  ],
+  "configuration": {
+    "enable_logging": true,
+    "log_level": "INFO",
+    "error_handling": "stop_on_error",
+    "max_execution_time": 600,
+    "enable_parallel_processing": false,
+    "cache_intermediate_results": true
+  },
+  "connectors": {
+    "sql": {
+      "type": "SQLConnector",
+      "config": {
+        "host": "localhost",
+        "port": 5432,
+        "database": "production_db",
+        "username": "analytics_user",
+        "connection_timeout": 45,
+        "max_connections": 10
+      }
+    },
+    "api": {
+      "type": "APIConnector",
+      "config": {
+        "base_url": "https://api.example.com/v1",
+        "timeout": 30,
+        "retry_attempts": 3
+      }
+    }
+  },
+  "agents": {
+    "DataExtractor": {
+      "type": "DataExtractorAgent",
+      "config": {
+        "default_source": "sql",
+        "cache_enabled": true,
+        "cache_ttl": 600,
+        "batch_processing": true,
+        "max_batch_size": 1000
+      }
+    },
+    "DataTransformer": {
+      "type": "DataTransformerAgent",
+      "config": {
+        "output_format": "json",
+        "validation_enabled": true,
+        "preserve_original": false,
+        "transformation_cache": true
+      }
+    }
+  },
+  "alternative_workflows": {
+    "quick_summary": {
+      "description": "Workflow rápido para generar resumen básico",
+      "workflow": [
+        {
+          "step": 1,
+          "agent": "DataExtractor",
+          "task": "extract_summary"
+        },
+        {
+          "step": 2,
+          "agent": "DataTransformer",
+          "task": "format_user_summary"
+        }
+      ]
+    },
+    "csv_export": {
+      "description": "Exporta datos en formato CSV",
+      "workflow": [
+        {
+          "step": 1,
+          "agent": "DataExtractor",
+          "task": "extract_all_users"
+        },
+        {
+          "step": 2,
+          "agent": "DataTransformer",
+          "task": "json_to_csv"
+        }
+      ]
+    },
+    "user_analysis": {
+      "description": "Análisis detallado de usuario específico",
+      "workflow": [
+        {
+          "step": 1,
+          "agent": "DataExtractor",
+          "task": "get_user_info"
+        },
+        {
+          "step": 2,
+          "agent": "DataExtractor",
+          "task": "get_orders_by_user"
+        },
+        {
+          "step": 3,
+          "agent": "DataTransformer",
+          "task": "format_report"
+        }
+      ]
+    }
+  },
+  "monitoring": {
+    "enable_metrics": true,
+    "metrics_endpoint": "/metrics",
+    "health_check_interval": 30,
+    "performance_tracking": true
+  },
+  "notifications": {
+    "email_on_completion": false,
+    "webhook_url": null,
+    "slack_channel": null
+  }
+}

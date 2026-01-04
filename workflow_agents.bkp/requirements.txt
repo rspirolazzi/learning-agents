@@ -1,0 +1,37 @@
+# Requirements para el proyecto agents_retail
+# Dependencias principales
+
+# MongoDB
+pymongo
+
+# Variables de entorno
+python-dotenv
+
+# OpenAI/DeepSeek API
+openai>=1.0.0
+httpx
+
+# Utilidades para desarrollo
+typing-extensions
+
+# Logging mejorado (opcional)
+structlog
+
+# Validación de datos (opcional)
+pydantic
+
+# Testing
+pytest
+pytest-asyncio
+pytest-mock
+
+# Desarrollo
+black
+flake8
+mypy
+
+# Documentación
+sphinx
+
+# Monitoreo y métricas (opcional)
+prometheus-client
